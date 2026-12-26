@@ -1,14 +1,20 @@
 <!doctype html>
 <html>
-<head>
-  <title>Cancri test</title>
-</head>
+<head><title>Cancri diagnostic</title></head>
 <body>
-  <h2>Cancri file-access test</h2>
-  <pre id="status">Page loaded.</pre>
-  <script>
-    document.getElementById("status").textContent =
-      "Attacker page loaded successfully.";
-  </script>
+<h2>Chromium file-access diagnostic</h2>
+<pre id="result">Testing...</pre>
+<script>
+(async () => {
+  try {
+    const r = await fetch("file:///challenge/");
+    document.getElementById("result").textContent =
+      "HTTP status: " + r.status + "\n" + await r.text();
+  } catch (e) {
+    document.getElementById("result").textContent =
+      "Access failed: " + e;
+  }
+})();
+</script>
 </body>
 </html>
